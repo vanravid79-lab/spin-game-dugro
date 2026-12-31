@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>សារព័ត៌មាន Khmer Daily</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f2f2;
+      color: #222;
+      font-family: "Noto Sans Khmer", "Khmer OS", sans-serif;
+      line-height: 1.9;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+    }
+
+    header {
+      padding: 14px 16px;
+      border-bottom: 3px solid #c8102e;
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #c8102e;
+    }
+
+    .post {
+      padding: 16px;
+    }
+
+    .date-meta {
+      font-size: 13px;
+      color: #777;
+    }
+
+    .post h2 {
+      font-size: 21px;
+      line-height: 1.7;
+      margin: 6px 0 14px;
+    }
+
+    .post p {
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sknteam_image {
+      margin-bottom: 18px;
+    }
+
+    .sknteam_image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      border-top: 1px solid #ddd;
+    }
+
+    /* ===== underlay: the ad stays still and the article scrolls over it ===== */
+    .underlay-slot {
+      position: relative;
+      height: 200vh;
+      height: 200svh;
+      /* bigger = the full ad stays on screen longer */
+      margin: 0 -16px 18px;
+      /* edge to edge inside the article */
+      clip-path: inset(0);
+      /* shows the fixed ad only inside this slot */
+    }
+
+    .underlay-fixed-content {
+      position: fixed;
+      top: 0;
+      height: 100vh;
+      height: 100lvh;
+      left: 0;
+      right: 0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .underlay-banner,
+    .underlay-banner-reveal {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .underlay-banner-reveal {
+      background: #1f6b14 radial-gradient(circle at 50% 40%, #c6f25a 0, #5cbf28 38%, #1f6b14 100%);
+      touch-action: pan-y;
+      /* swiping on the ad still scrolls the page */
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== ad ===== */
+    #ad {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      line-height: normal;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Spin and Win ===== */
+    #ad * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    #ad [hidden] {
+      display: none !important;
+    }
+
+    #ad {
+      font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+      text-align: center;
+      color: #fff;
+    }
+
+    #ad #stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 640px;
+      height: 1280px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #c6f25a 0, #5cbf28 38%, #1f6b14 100%);
+    }
+
+    #ad .game {
+      position: relative;
+      height: 100%;
+      padding: 34px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #ad .logo {
+      width: 300px;
+      filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .3));
+    }
+
+    #ad h1 {
+      position: relative;
+      margin-top: 8px;
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      color: transparent;
+    }
+
+    #ad h1::before,
+    #ad h1::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+    }
+
+    #ad h1::before {
+      color: #8c0b10;
+      -webkit-text-stroke: 12px #8c0b10;
+      text-shadow: 0 9px 0 #5e070b;
+    }
+
+    #ad h1::after {
+      background: linear-gradient(#fffbe0 20%, #ffd83d 55%, #f59b00 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    #ad .ribbon {
+      margin-top: 20px;
+      padding: 10px 56px;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(#ff4a4f, #c3141c);
+      clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+    }
+
+    #ad .row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 32px;
+    }
+
+    #ad .machine {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: 36px 30px;
+      border-radius: 40px;
+      background: linear-gradient(#ff5358, #d4151d 50%, #96090f);
+      border: 6px solid #ffd45a;
+      box-shadow: inset 0 0 0 4px #9d6a0c, 0 12px 0 #6d060b, 0 24px 30px rgba(0, 0, 0, .4);
+    }
+
+    #ad .lights i {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      margin: -6px;
+      border-radius: 50%;
+      background: #fff6b0;
+      box-shadow: 0 0 10px 3px #ffd23f;
+      animation: blink .8s infinite alternate;
+    }
+
+    #ad .lights i:nth-child(even) {
+      animation-delay: -.8s;
+    }
+
+    #ad .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      background: #5e070b;
+      box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55);
+    }
+
+    #ad .box {
+      height: 210px;
+      min-width: 0;
+      padding: 8px;
+      border-radius: 16px;
+      border: 4px solid #ffd45a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(#cfd5dc, #fff 25%, #fff 75%, #cfd5dc);
+      transition: opacity .4s, transform .4s;
+    }
+
+    #ad .box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .25));
+    }
+
+    #ad .box.spinning img {
+      animation: roll .09s linear infinite;
+    }
+
+    #ad .box.stopped {
+      animation: pop .35s ease;
+    }
+
+    #ad .box.hide {
+      opacity: 0;
+      transform: scale(.6);
+    }
+
+    #ad .box.winner {
+      animation: none;
+      position: relative;
+      z-index: 1;
+      transform: scale(1.22);
+      box-shadow: 0 0 40px 14px #ffd23f;
+    }
+
+    #ad button {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #ad #btn {
+      flex: none;
+      position: relative;
+      width: 82px;
+      height: 270px;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #ad #btn:disabled {
+      cursor: default;
+    }
+
+    #ad #btn span {
+      position: absolute;
+    }
+
+    #ad .slot {
+      left: 0;
+      top: 118px;
+      width: 32px;
+      height: 104px;
+      border-radius: 0 20px 20px 0;
+      background: linear-gradient(90deg, #9d6a0c, #ffe9a0, #b57d10);
+      box-shadow: 0 6px 10px rgba(0, 0, 0, .4);
+    }
+
+    #ad .hub {
+      left: 12px;
+      top: 142px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd45a 45%, #8a5b06);
+      box-shadow: 0 5px 8px rgba(0, 0, 0, .4);
+    }
+
+    #ad .arm {
+      left: 31px;
+      top: 44px;
+      width: 18px;
+      height: 128px;
+      border-radius: 9px;
+      transform-origin: bottom;
+      background: linear-gradient(90deg, #70757e, #fff, #70757e);
+    }
+
+    #ad .knob {
+      left: -26px;
+      top: -45px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 33% 28%, #fff 0 6%, #ff6b6f 18%, #e8252b 55%, #8c0b10);
+      box-shadow: 0 8px 14px rgba(0, 0, 0, .4);
+    }
+
+    #ad #btn.pulled .arm {
+      animation: pull .55s ease-in-out;
+    }
+
+    #ad #btn:not(:disabled) .knob {
+      animation: glow 1s ease-in-out infinite alternate;
+    }
+
+    #ad #status {
+      margin-top: 36px;
+      padding: 12px 40px;
+      font-size: 30px;
+      font-weight: 800;
+      border-radius: 50px;
+      background: rgba(10, 60, 5, .55);
+      border: 3px solid #ffd45a;
+    }
+
+    #ad .podium {
+      position: relative;
+      z-index: 0;
+      margin-top: auto;
+      padding: 0 60px 24px;
+    }
+
+    #ad .podium::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(#fff3b8, #f2b52c);
+      box-shadow: 0 12px 0 #a9700a, 0 22px 24px rgba(0, 0, 0, .35);
+    }
+
+    #ad .hero {
+      display: block;
+      height: 250px;
+      filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .3));
+    }
+
+    #ad small {
+      margin-top: 28px;
+      font-size: 20px;
+    }
+
+    #ad .popup {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      background: rgba(5, 30, 2, .78);
+    }
+
+    #ad .card {
+      width: 530px;
+      padding: 40px 34px;
+      border-radius: 44px;
+      border: 8px solid #ffd45a;
+      background: linear-gradient(#fff, #fff3c4);
+      box-shadow: 0 0 60px rgba(255, 210, 63, .7);
+      animation: pop .5s ease;
+    }
+
+    #ad .card h2 {
+      font-size: 54px;
+      font-weight: 900;
+      color: #e8252b;
+    }
+
+    #ad .sub {
+      font-size: 30px;
+      font-weight: 700;
+      color: #6b5a2a;
+    }
+
+    #ad .prize {
+      position: relative;
+      z-index: 0;
+      height: 380px;
+      display: grid;
+      place-items: center;
+    }
+
+    #ad .prize::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(#ffd45a 0 10deg, transparent 10deg 24deg);
+      -webkit-mask: radial-gradient(#000 30%, transparent 70%);
+      mask: radial-gradient(#000 30%, transparent 70%);
+      animation: turn 12s linear infinite;
+    }
+
+    #ad .prize img {
+      width: 300px;
+      height: 320px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .25));
+    }
+
+    #ad #winName {
+      font-size: 42px;
+      font-weight: 900;
+      color: #2c6e14;
+      margin-bottom: 24px;
+    }
+
+    #ad #again {
+      padding: 22px 70px;
+      border-radius: 60px;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(#ff5358, #c3141c);
+      box-shadow: 0 8px 0 #7d0c11;
+    }
+
+    #ad #again:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #7d0c11;
+    }
+
+    #ad .confetti {
+      position: absolute;
+      top: -24px;
+      width: 16px;
+      height: 22px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fall 2.5s linear forwards;
+    }
+
+    @keyframes turn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes blink {
+      to {
+        opacity: .45;
+      }
+    }
+
+    @keyframes glow {
+      to {
+        box-shadow: 0 0 28px 10px #fff176;
+      }
+    }
+
+    @keyframes roll {
+      from {
+        transform: translateY(-22px);
+      }
+
+      to {
+        transform: translateY(22px);
+      }
+    }
+
+    @keyframes pop {
+      50% {
+        transform: scale(1.07);
+      }
+    }
+
+    @keyframes pull {
+      45% {
+        transform: scaleY(-.45);
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(1700px) rotate(720deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ad * {
+        animation: none !important;
+      }
+    }
+
+    #ad #stage {
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+    }
+
+    #ad .game {
+      width: 640px;
+      margin: 0 auto;
+    }
+
+    #ad .logo {
+      margin-top: auto;
+    }
+
+    #ad .row {
+      width: 640px;
+      flex: none;
+      padding: 0 0 0 88px;
+    }
+
+    #ad .machine {
+      padding: 36px 24px;
+    }
+
+    #ad .podium {
+      margin-top: 44px;
+    }
+
+    #ad small {
+      margin-bottom: auto;
+    }
+
+    #ad .logo {
+      width: 260px;
+    }
+
+    #ad #status {
+      margin-top: 22px;
+    }
+
+    #ad .podium {
+      margin-top: 20px;
+    }
+
+    #ad .hero {
+      height: 220px;
+    }
+
+    #ad .side {
+      position: absolute;
+      left: calc(100% - 50px);
+      bottom: 24px;
+      height: 200px;
+      width: 140px;
+      object-fit: contain;
+      object-position: bottom;
+    }
+
+    #ad small {
+      margin: 26px 0 0;
+    }
+
+    #ad .bottom-row {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    #ad .bottom-row img {
+      flex: 1;
+      min-width: 0;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    #ad #stage {
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    #ad #stage img {
+      -webkit-user-drag: none;
+    }
+
+    #ad.live .game>* {
+      animation: rise .6s ease backwards;
+    }
+
+    #ad.live .game> :nth-child(2) {
+      animation-delay: .1s;
+    }
+
+    #ad.live .game> :nth-child(3) {
+      animation-delay: .2s;
+    }
+
+    #ad.live .game> :nth-child(4) {
+      animation-delay: .3s;
+    }
+
+    #ad.live .game> :nth-child(n+5) {
+      animation-delay: .4s;
+    }
+
+    #ad h1::after {
+      background-image: linear-gradient(110deg, transparent 42%, #fff 50%, transparent 58%),
+        linear-gradient(#fffbe0 20%, #ffd83d 55%, #f59b00 85%);
+      background-size: 300% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      animation: shine 3s linear infinite;
+    }
+
+    #ad .hero {
+      animation: float 2.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    #ad .side {
+      animation: float 2.4s -1.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    #ad .bottom-row img {
+      animation: float 3s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    #ad .bottom-row img:nth-child(2) {
+      animation-delay: -1s;
+    }
+
+    #ad .bottom-row img:nth-child(3) {
+      animation-delay: -2s;
+    }
+
+    #ad .machine {
+      cursor: pointer;
+    }
+
+    #ad #btn {
+      touch-action: none;
+      touch-action: pan-down;
+      /* swipe up on the lever scrolls the article, drag down pulls it */
+    }
+
+    #ad .row {
+      position: relative;
+    }
+
+    #ad .hint {
+      position: absolute;
+      right: 6px;
+      bottom: -34px;
+      z-index: 2;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #8c0b10;
+      background: #ffd83d;
+      pointer-events: none;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, .3);
+      animation: nudge .7s ease-in-out infinite alternate;
+    }
+
+    #ad .hint::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -10px;
+      margin-left: -10px;
+      border: 10px solid transparent;
+      border-top: 0;
+      border-bottom-color: #ffd83d;
+    }
+
+    #ad #stage.busy .hint {
+      display: none;
+    }
+
+    #ad #stage.busy .lights i {
+      animation-duration: .18s;
+    }
+
+    #ad #stage.busy .lights i:nth-child(even) {
+      animation-delay: -.18s;
+    }
+
+    #ad #stage.busy .machine {
+      animation: shake .12s linear infinite alternate;
+    }
+
+    #ad #status {
+      animation: breathe 1.4s ease-in-out infinite alternate;
+    }
+
+    #ad #sound {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 4;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(10, 60, 5, .6);
+      border: 2px solid #ffd45a;
+    }
+
+    #ad .spark {
+      position: absolute;
+      z-index: 12;
+      width: 14px;
+      height: 14px;
+      margin: -7px;
+      pointer-events: none;
+      background: #fff59a;
+      clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+    }
+
+    /* ===== smooth scrolling ===== */
+    .underlay-banner {
+      transform: translateZ(0);
+      /* own layer, so the ad is not repainted as the article moves */
+    }
+
+    #ad.offscreen *,
+    #ad.offscreen *::before,
+    #ad.offscreen *::after,
+    #ad.scrolling h1::after,
+    #ad.scrolling .knob,
+    #ad.scrolling .lights i,
+    #ad.scrolling .hero,
+    #ad.scrolling .side,
+    #ad.scrolling .bottom-row img,
+    #ad.scrolling #status,
+    #ad.scrolling .hint {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+    }
+
+    @keyframes shine {
+      from {
+        background-position: 150% 0, 0 0;
+      }
+
+      to {
+        background-position: -50% 0, 0 0;
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes nudge {
+      to {
+        transform: translateY(10px);
+      }
+    }
+
+    @keyframes shake {
+      from {
+        transform: translateX(-2px);
+      }
+
+      to {
+        transform: translateX(2px);
+      }
+    }
+
+    @keyframes breathe {
+      to {
+        transform: scale(1.04);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+    <header>
+      <h1>សារព័ត៌មាន Khmer Daily</h1>
+    </header>
+
+    <div class="post">
+      <div class="date-meta">ថ្ងៃព្រហស្បតិ៍ ទី៩ ខែមេសា ឆ្នាំ២០២៦</div>
+
+      <h2>ត្រៀមរៀបចំព្រឹត្តិការណ៍ "អង្គរសង្ក្រាន្ត" ដ៏ធំសម្បើមនៅខេត្តសៀមរាប ដើម្បីអបអរសាទរបុណ្យចូលឆ្នាំថ្មី</h2>
+
+      <div class="sknteam_image">
+        <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="News Image" decoding="async" />
+      </div>
+
+      <p>
+        <strong>ខេត្តសៀមរាប៖</strong> អាជ្ញាធរខេត្តសៀមរាបបានប្រកាសថា ត្រៀមខ្លួនរួចជាស្រេចក្នុងការរៀបចំព្រឹត្តិការណ៍
+        "អង្គរសង្ក្រាន្ត" ឆ្នាំ២០២៦ ខាងមុខនេះ។ ព្រឹត្តិការណ៍នេះនឹងនាំមកនូវការបង្ហាញវប្បធម៌ខ្មែរដ៏សម្បូរបែប
+        ល្បែងប្រជាប្រិយ និងការប្រគំតន្ត្រីខ្នាតធំដើម្បីទទួលស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ។
+      </p>
+
+      <div class="underlay-slot">
+        <div class="underlay-fixed-content">
+          <div class="underlay-banner">
+            <div class="underlay-banner-reveal">
+              <div id="ad">
+                <div id="stage">
+                  <button id="sound" type="button" aria-pressed="true">SOUND ON</button>
+                  <main class="game">
+                    <img class="logo" src="assets/logo.png" alt="Dumex Dugro">
+                    <h1 data-text="SPIN &amp; WIN">SPIN &amp; WIN</h1>
+                    <p class="ribbon">Try your luck today!</p>
+
+                    <div class="row">
+                      <div class="machine">
+                        <div class="lights"></div>
+                        <div class="boxes">
+                          <div class="box"><img alt=""></div>
+                          <div class="box"><img alt=""></div>
+                          <div class="box"><img alt=""></div>
+                        </div>
+                      </div>
+                      <button id="btn" type="button" aria-label="Start">
+                        <span class="slot"></span>
+                        <span class="arm"><span class="knob"></span></span>
+                        <span class="hub"></span>
+                      </button>
+                      <span class="hint" aria-hidden="true">PULL!</span>
+                    </div>
+
+                    <p id="status" aria-live="polite">Pull the lever to start</p>
+
+                    <div class="podium">
+                      <img class="hero" src="assets/can.png" alt="">
+                      <img style="margin-left: -2rem;" class="side" src="assets/img3.png" alt="">
+                    </div>
+                    <small>Demo only. No real prizes.</small>
+
+                    <div class="bottom-row">
+                      <img src="assets/img4.png" alt="">
+                      <img src="assets/img5.png" alt="">
+                      <img src="assets/img6.png" alt="">
+                    </div>
+                  </main>
+
+                  <div id="popup" class="popup" hidden>
+                    <div class="card">
+                      <h2>Congratulations!</h2>
+                      <p class="sub">You win</p>
+                      <div class="prize"><img id="winImg" alt=""></div>
+                      <p id="winName"></p>
+
+                      <button id="again" type="button">PLAY AGAIN</button>
+
+
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        លោកអភិបាលខេត្តបានបញ្ជាក់ថា ការរៀបចំនៅឆ្នាំនេះនឹងមានភាពខុសប្លែកពីឆ្នាំមុនៗ ដោយមានការបន្ថែមនូវតំបន់កម្សាន្តថ្មីៗ
+        និងការតាំងពិព័រណ៍ផលិតផលក្នុងស្រុកមកពីគ្រប់ខេត្តក្រុង។ នេះគឺជាឱកាសដ៏ល្អក្នុងការបង្ហាញពីសន្តិភាព
+        និងការរីកចម្រើននៃវិស័យទេសចរណ៍នៅក្នុងតំបន់សៀមរាបអង្គរ។
+      </p>
+
+      <p>
+        ទន្ទឹមនឹងនេះដែរ កម្លាំងសមត្ថកិច្ចគ្រប់លំដាប់ថ្នាក់បានត្រៀមលក្ខណៈរួចជាស្រេច ដើម្បីការពារសន្តិសុខ
+        និងសណ្តាប់ធ្នាប់ជូនបងប្អូនប្រជាពលរដ្ឋ។ អាជ្ញាធរក៏បានអំពាវនាវដល់ម្ចាស់អាជីវកម្មសេវាកម្មទេសចរណ៍ទាំងអស់
+        កុំឲ្យមានការដំឡើងថ្លៃហួសហេតុក្នុងអំឡុងពេលបុណ្យប្រពៃណីជាតិនេះ។
+      </p>
+
+      <p>
+        គួរបញ្ជាក់ផងដែរថា ព្រឹត្តិការណ៍អង្គរសង្ក្រាន្តមិនត្រឹមតែជាការសប្បាយរីករាយប៉ុណ្ណោះទេ
+        ប៉ុន្តែវាក៏ជាការរួមចំណែកយ៉ាងសំខាន់ក្នុងការថែរក្សា
+        និងលើកកម្ពស់មរតកវប្បធម៌ដូនតាខ្មែរឲ្យកាន់តែល្បីល្បាញលើឆាកអន្តរជាតិ។
+      </p>
+
+      <div class="sknteam_image">
+        <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="Footer Logo" decoding="async" />
+      </div>
+    </div>
+
+    <footer>រក្សាសិទ្ធិគ្រប់យ៉ាង &copy; 2026 Khmer Daily News</footer>
+  </div>
+
+  <script>
+    /* ===================== SETTINGS ===================== */
+    var CLICK_URL = "";           // landing page, e.g. "https://example.com" (?clickTag=... overrides it)
+    /* ==================================================== */
+    (function () {
+      "use strict";
+      const pending = new Set();
+      function later(fn, ms) {
+        const id = setTimeout(() => { pending.delete(id); fn(); }, ms);
+        pending.add(id);
+      }
+
+      // Edit your prizes here. A higher "weight" means the prize is won more often.
+      const prizes = [
+        { name: "Dumex Dugro 800g", image: "assets/can.png", weight: 3 },
+        { name: "Teddy Bear", image: "assets/teddy_bear.png", weight: 8 },
+        { name: "Backpack", image: "assets/backpack.png", weight: 8 },
+        { name: "Soccer Ball", image: "assets/soccer_ball.png", weight: 12 },
+        { name: "Bicycle", image: "assets/bicycle.png", weight: 1 },
+        { name: "Kite", image: "assets/kite.png", weight: 12 },
+        { name: "Art Set", image: "assets/artist_palette.png", weight: 12 },
+        { name: "Story Books", image: "assets/books.png", weight: 12 },
+        { name: "Puzzle", image: "assets/puzzle_piece.png", weight: 12 },
+        { name: "Umbrella", image: "assets/umbrella.png", weight: 10 },
+        { name: "Mystery Gift", image: "assets/wrapped_gift.png", weight: 10 },
+      ];
+
+      const SPIN_TIME = 2000; // milliseconds before the boxes start to stop
+
+      const boxes = [...document.querySelectorAll(".box")];
+      const btn = document.getElementById("btn");
+      const statusText = document.getElementById("status");
+      const popup = document.getElementById("popup");
+      let timers = [];
+      let state = "idle"; // idle -> spinning
+
+      prizes.forEach(p => { new Image().src = p.image; }); // preload
+      boxes.forEach((box, i) => show(box, prizes[i + 1]));
+
+      function show(box, prize) {
+        const img = box.querySelector("img");
+        img.src = prize.image;
+        img.alt = prize.name;
+      }
+
+      function pickWinner() {
+        let r = Math.random() * prizes.reduce((sum, p) => sum + p.weight, 0);
+        return prizes.find(p => (r -= p.weight) < 0);
+      }
+
+      function pull() {
+        btn.classList.remove("pulled");
+        void btn.offsetWidth; // restart the animation
+        btn.classList.add("pulled");
+      }
+
+      function start() {
+        pull();
+        state = "spinning";
+        btn.classList.add("running");
+        statusText.textContent = "Good luck!";
+        stage.querySelector(".hint").hidden = true;
+        btn.disabled = true;
+        stage.classList.add("busy");
+        buzz(30);
+        tickTimer = setInterval(() => beep(700, .04), 110);
+        boxes.forEach((box, i) => {
+          box.classList.remove("stopped", "winner", "hide");
+          box.classList.add("spinning");
+          let index = Math.floor(Math.random() * prizes.length);
+          timers[i] = setInterval(() => {
+            index = (index + 1 + Math.floor(Math.random() * (prizes.length - 1))) % prizes.length;
+            show(box, prizes[index]);
+          }, 90);
+        });
+        later(stop, SPIN_TIME);
+      }
+
+      function stop() {
+        const winner = pickWinner();
+        boxes.forEach((box, i) => {
+          later(() => {
+            clearInterval(timers[i]);
+            beep(220 + i * 110, .15);
+            buzz(20);
+            if (i === boxes.length - 1) {
+              clearInterval(tickTimer);
+              stage.classList.remove("busy");
+            }
+            show(box, winner);
+            box.classList.replace("spinning", "stopped");
+            if (i === boxes.length - 1) later(() => reveal(winner), 500);
+          }, 400 * (i + 1));
+        });
+      }
+
+      // Keep only the middle box, which holds the prize won
+      function reveal(winner) {
+        boxes.forEach((box, i) => box.classList.add(i === 1 ? "winner" : "hide"));
+        statusText.textContent = "You won: " + winner.name;
+        later(() => celebrate(winner), 1500);
+      }
+
+      function celebrate(prize) {
+        document.getElementById("winImg").src = prize.image;
+        document.getElementById("winImg").alt = prize.name;
+        document.getElementById("winName").textContent = prize.name;
+        popup.hidden = false;
+        [523, 659, 784, 1047].forEach((note, n) => later(() => beep(note, .25), n * 130));
+        buzz([60, 50, 120]);
+        statusText.textContent = "You won: " + prize.name;
+        const colors = ["#e8252b", "#ffd23f", "#2f86de", "#d6249f", "#5cc43a"];
+        for (let i = 0; i < 80; i++) {
+          const c = document.createElement("i");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "%";
+          c.style.background = colors[i % colors.length];
+          c.style.animationDelay = Math.random() * 0.8 + "s";
+          stage.appendChild(c);
+          later(() => c.remove(), 3500);
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        if (state === "idle") start();
+      });
+
+      function reset() {
+        pending.forEach(clearTimeout);
+        pending.clear();
+        timers.forEach(clearInterval);
+        clearInterval(tickTimer);
+        stage.classList.remove("busy");
+        stage.querySelectorAll(".confetti, .spark").forEach(el => el.remove());
+        popup.hidden = true;
+        stage.querySelector(".hint").hidden = false;
+        boxes.forEach((box, i) => {
+          box.classList.remove("spinning", "stopped", "winner", "hide");
+          show(box, prizes[i + 1]);
+        });
+        state = "idle";
+        btn.disabled = false;
+        btn.classList.remove("running", "pulled");
+        btn.setAttribute("aria-label", "Start");
+        statusText.textContent = "Pull the lever to start";
+      }
+
+      document.getElementById("again").addEventListener("click", reset);
+
+      // Fill the screen: the 640 x 1280 design stays whole and is never stretched
+      const ad = document.getElementById("ad");
+      const stage = document.getElementById("stage");
+      function fit() {
+        const vw = ad.clientWidth || 640;
+        const vh = ad.clientHeight || 1280;
+        const seenH = Math.min(vh, document.documentElement.clientHeight || vh); // address bar showing
+        const scale = Math.min(vw / 640, seenH / 1280);
+        stage.style.width = vw / scale + "px";
+        stage.style.height = seenH / scale + "px";
+        stage.style.transform = `scale(${scale})`;
+      }
+      let lastSize = "";
+      addEventListener("resize", () => {
+        // phones fire resize while the address bar slides; only refit on a real change
+        const size = ad.clientWidth + "x" + Math.min(ad.clientHeight, document.documentElement.clientHeight);
+        if (size !== lastSize) { lastSize = size; fit(); }
+      });
+      fit();
+
+      // Marquee lights around the machine
+      const lights = document.querySelector(".lights");
+      const spots = [];
+      for (let x = 9; x <= 91; x += 10.25) spots.push([x + "%", "17px"], [x + "%", "calc(100% - 17px)"]);
+      for (let y = 24; y <= 76; y += 17.3) spots.push(["15px", y + "%"], ["calc(100% - 15px)", y + "%"]);
+      spots.forEach(([left, top]) => {
+        const bulb = document.createElement("i");
+        bulb.style.left = left;
+        bulb.style.top = top;
+        lights.appendChild(bulb);
+      });
+
+      // ===== Interactive effects =====
+      let tickTimer;
+      let audio;
+      let soundOn = true;
+
+      // Short sound effects, made in the browser (no audio files needed)
+      function beep(frequency, seconds) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!soundOn || !Audio) return;
+        audio = audio || new Audio();
+        audio.resume();
+        const tone = audio.createOscillator();
+        const volume = audio.createGain();
+        tone.type = "triangle";
+        tone.frequency.value = frequency;
+        volume.gain.setValueAtTime(0.15, audio.currentTime);
+        volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + seconds);
+        tone.connect(volume).connect(audio.destination);
+        tone.start();
+        tone.stop(audio.currentTime + seconds);
+      }
+
+      // Vibration (supported on many Android phones)
+      function buzz(pattern) {
+        if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(pattern);
+      }
+
+      const soundBtn = document.getElementById("sound");
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "SOUND ON" : "SOUND OFF";
+        soundBtn.setAttribute("aria-pressed", soundOn);
+      });
+
+      // Drag the lever down, or tap the machine, to play
+      const arm = btn.querySelector(".arm");
+      let dragStart = null;
+      let dragged = 0;
+      btn.addEventListener("pointerdown", e => {
+        if (state !== "idle") return;
+        dragStart = e.clientY;
+        dragged = 0;
+        btn.setPointerCapture(e.pointerId);
+      });
+      btn.addEventListener("pointermove", e => {
+        if (dragStart === null) return;
+        dragged = Math.max(0, e.clientY - dragStart);
+        arm.style.transform = `scaleY(${Math.max(-0.45, 1 - dragged / 60)})`;
+      });
+      function release(e) {
+        if (dragStart === null) return;
+        dragStart = null;
+        arm.style.transform = "";
+        if (e.type === "pointerup" && dragged > 30 && state === "idle") start();
+      }
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointercancel", release);
+      document.querySelector(".machine").addEventListener("click", () => {
+        if (state === "idle") start();
+      });
+
+      // Sparkles wherever the player taps
+      stage.addEventListener("click", e => {
+        if (!e.clientX && !e.clientY) return; // keyboard
+        const box = stage.getBoundingClientRect();
+        const scale = box.width / stage.offsetWidth;
+        for (let i = 0; i < 8; i++) {
+          const spark = document.createElement("i");
+          spark.className = "spark";
+          spark.style.left = (e.clientX - box.left) / scale + "px";
+          spark.style.top = (e.clientY - box.top) / scale + "px";
+          stage.appendChild(spark);
+          const angle = i * Math.PI / 4;
+          spark.animate(
+            [{ transform: "translate(0, 0) scale(1.4)", opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * 70}px, ${Math.sin(angle) * 70}px) scale(0)`, opacity: 0 }],
+            { duration: 500, easing: "ease-out" }
+          ).onfinish = () => spark.remove();
+        }
+      });
+
+      // Products wiggle when tapped
+      document.querySelectorAll(".hero, .side, .bottom-row img").forEach(img => {
+        img.addEventListener("click", () => {
+          beep(880, .1);
+          img.animate(
+            [{ rotate: "0deg", scale: 1 }, { rotate: "-8deg", scale: 1.15 }, { rotate: "8deg", scale: 1.15 }, { rotate: "0deg", scale: 1 }],
+            { duration: 500 }
+          );
+        });
+      });
+
+      // Landing page: tap a product or the prize card
+      function openLanding() {
+        const m = /[?&]click(?:Tag|TAG|_url|url)=([^&#]+)/.exec(location.search);
+        const url = m ? decodeURIComponent(m[1]) : (window.clickTag || CLICK_URL);
+        if (/^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener");
+      }
+      document.querySelectorAll("#ad .hero, #ad .side, #ad .bottom-row img").forEach(img => img.addEventListener("click", openLanding));
+      document.querySelector("#ad .card").addEventListener("click", e => {
+        if (!e.target.closest("#again")) openLanding();
+      });
+
+      // Play the entrance when the ad fills most of the screen; reset after it has left
+      const slot = document.querySelector(".underlay-slot");
+      // Rest the decorative animations while the page is moving
+      let scrollTimer;
+
+      addEventListener("scroll", () => {
+        ad.classList.add("scrolling");
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => ad.classList.remove("scrolling"), 150);
+      }, { passive: true });
+
+      new IntersectionObserver(entries => {
+        ad.classList.toggle("offscreen", !entries[entries.length - 1].isIntersecting);
+
+        if (!entries[entries.length - 1].isIntersecting) {
+          ad.classList.remove("live");
+          reset();
+        }
+      }).observe(slot);
+
+      new IntersectionObserver(entries => {
+        if (entries[entries.length - 1].isIntersecting) ad.classList.add("live");
+      }, { rootMargin: "0px 0px -60% 0px" }).observe(slot);
+    })();
+
+  </script>
+</body>
+
+</html>
